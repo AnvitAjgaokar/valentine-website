@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Will You Be My Valentine? 💕',
+  title: 'Will You Be My Valentine Chotu? 💕',
   description: 'A special Valentine\'s Day proposal',
   viewport: 'width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes',
   themeColor: '#ff69b4',

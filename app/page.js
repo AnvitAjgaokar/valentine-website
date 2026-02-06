@@ -35,17 +35,24 @@ export default function ValentineProposal() {
     
     const button = e.currentTarget;
     const rect = button.getBoundingClientRect();
-    const maxX = window.innerWidth - rect.width - 50;
-    const maxY = window.innerHeight - rect.height - 50;
     
-    let newX = Math.random() * maxX;
-    let newY = Math.random() * maxY;
+    // Add padding to keep button visible and away from edges
+    const padding = 60;
+    const maxX = window.innerWidth - rect.width - padding;
+    const maxY = window.innerHeight - rect.height - padding;
     
-    // Ensure it moves away from current position
-    while (Math.abs(newX - rect.left) < 100 && Math.abs(newY - rect.top) < 100) {
-      newX = Math.random() * maxX;
-      newY = Math.random() * maxY;
-    }
+    let newX, newY;
+    let attempts = 0;
+    const minDistance = 150; // Minimum distance to move
+    
+    do {
+      newX = padding + Math.random() * (maxX - padding);
+      newY = padding + Math.random() * (maxY - padding);
+      attempts++;
+    } while (
+      attempts < 10 && 
+      (Math.abs(newX - rect.left) < minDistance || Math.abs(newY - rect.top) < minDistance)
+    );
     
     setNoButtonPosition({ x: newX, y: newY });
   };
@@ -156,7 +163,7 @@ export default function ValentineProposal() {
           {!answered ? (
             <>
               <h1 className="question-title">
-                Will you be my Valentine?
+                Will you be my Valentine Chotu?
               </h1>
               <div className="mini-kitty">
                 <div className="mini-kitty-face">
@@ -180,6 +187,7 @@ export default function ValentineProposal() {
                 <button
                   className="no-button"
                   onMouseEnter={handleNoHover}
+                  onTouchStart={handleNoHover}
                   onClick={handleNoHover}
                   style={{
                     position: noButtonPosition.x ? 'fixed' : 'relative',
@@ -727,6 +735,8 @@ export default function ValentineProposal() {
         .yes-button {
           background: linear-gradient(135deg, #ff1493, #ff69b4);
           color: white;
+          position: relative;
+          z-index: 10;
         }
 
         .yes-button:hover {
@@ -742,6 +752,8 @@ export default function ValentineProposal() {
           background: linear-gradient(135deg, #ddd, #f0f0f0);
           color: #666;
           transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+          position: relative;
+          z-index: 5;
         }
 
         .no-button:hover {
@@ -1057,6 +1069,8 @@ export default function ValentineProposal() {
             flex-direction: column;
             gap: 20px;
             min-height: 160px;
+            position: relative;
+            z-index: 100;
           }
 
           .yes-button, .no-button {
@@ -1067,8 +1081,19 @@ export default function ValentineProposal() {
             justify-content: center;
           }
 
+          .yes-button {
+            position: relative;
+            z-index: 102;
+          }
+
           .no-button {
+            position: relative;
+            z-index: 101;
+          }
+
+          .no-button[style*="fixed"] {
             position: fixed !important;
+            z-index: 101;
           }
 
           /* Success Section */
